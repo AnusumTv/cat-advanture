@@ -1,30 +1,15 @@
 name: Build Godot APK
-
-on:
-  push:
-    branches: [ main, master ]
-
-jobs:a
+on: [push]
+jobs:
   build:
     runs-on: ubuntu-latest
-    name: Build Android APK
-
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Set up Godot
-        uses: firebelley/godot-action@v1.9.0
-        with:
-          godot-version: 3.6.3
-
-      - name: Export APK
-        run: |
-          mkdir -p build
-          godot --export-release "Android" build/oyun.apk
-
-      - name: Upload APK Artifact
-        uses: actions/upload-artifact@v4
+      - uses: actions/checkout@v4
+      - run: wget https://github.com/godotengine/godot/releases/download/3.6.3-stable/Godot_v3.6.3-stable_linux.x86_64.zip
+      - run: unzip Godot_v3.6.3-stable_linux.x86_64.zip && mv Godot_v3.6.3-stable_linux.x86_64 /usr/local/bin/godot
+      - run: wget https://github.com/godotengine/godot/releases/download/3.6.3-stable/Godot_v3.6.3-stable_export_templates.tpz && mkdir -p ~/.local/share/godot/templates/3.6.3.stable/ && unzip Godot_v3.6.3-stable_export_templates.tpz && mv templates/* ~/.local/share/godot/templates/3.6.3.stable/ || true
+      - run: mkdir -p build && godot --export-release "Android" build/oyun.apk
+      - uses: actions/upload-artifact@v4
         with:
           name: release-apk
           path: build/oyun.apk
