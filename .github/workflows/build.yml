@@ -1,0 +1,29 @@
+name: Build Godot APK
+
+on:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    name: Build Android APK
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Build Godot APK
+        uses: abarrak/godot-action@v3
+        with:
+          name: oyun
+          godot_version: 3.6.3-stable
+          android: true
+          use_preset: true
+          relative_path: ./
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-apk
+          path: /home/runner/work/gh-build/gh-build/*.apk
